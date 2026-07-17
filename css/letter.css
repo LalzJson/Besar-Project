@@ -1,0 +1,494 @@
+/* ===========================
+BODY
+=========================== */
+
+body{
+
+margin:0;
+overflow:hidden;
+
+background:
+linear-gradient(
+180deg,
+#050816,
+#0c1730,
+#121b3d
+);
+
+font-family:Poppins,sans-serif;
+
+height:100vh;
+
+}
+
+/* ===========================
+SKY
+=========================== */
+
+.sky{
+
+position:fixed;
+inset:0;
+overflow:hidden;
+
+}
+
+/* ===========================
+MOON
+=========================== */
+
+.moon{
+
+position:absolute;
+
+top:70px;
+right:100px;
+
+width:130px;
+height:130px;
+
+border-radius:50%;
+
+background:white;
+
+box-shadow:
+
+0 0 30px white,
+
+0 0 80px rgba(255,255,255,.5),
+
+0 0 150px rgba(255,255,255,.2);
+
+animation:
+
+moonFloat 6s ease-in-out infinite;
+
+}
+
+@keyframes moonFloat{
+
+0%,100%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(12px);
+
+}
+
+}
+
+/* ===========================
+INTRO
+=========================== */
+
+.intro{
+
+position:absolute;
+
+left:50%;
+top:45%;
+
+transform:translate(-50%,-50%);
+
+text-align:center;
+
+color:white;
+
+animation:
+
+fadeIntro 6s forwards;
+
+}
+
+.intro h2{
+
+font-size:46px;
+
+font-weight:600;
+
+margin:0;
+
+text-shadow:
+
+0 0 18px black;
+
+}
+
+.intro p{
+
+opacity:.8;
+
+font-size:18px;
+
+margin-top:15px;
+
+}
+
+@keyframes fadeIntro{
+
+0%{
+
+opacity:0;
+
+transform:
+translate(-50%,-30%);
+
+}
+
+20%{
+
+opacity:1;
+
+}
+
+80%{
+
+opacity:1;
+
+}
+
+100%{
+
+opacity:0;
+
+transform:
+translate(-50%,-70%);
+
+}
+
+}
+
+.star{
+
+position:absolute;
+
+background:white;
+
+border-radius:50%;
+
+animation:
+
+twinkle infinite;
+
+}
+
+@keyframes twinkle{
+
+0%,100%{
+
+opacity:.2;
+
+transform:scale(1);
+
+}
+
+50%{
+
+opacity:1;
+
+transform:scale(1.8);
+
+}
+
+}
+
+.fly{
+
+position:absolute;
+
+width:6px;
+
+height:6px;
+
+border-radius:50%;
+
+background:#ffe45e;
+
+box-shadow:
+
+0 0 15px #ffe45e,
+
+0 0 35px #fff8a6;
+
+animation:
+
+flyMove linear infinite;
+
+}
+
+@keyframes flyMove{
+
+0%{
+
+transform:
+translate(0,0);
+
+opacity:0;
+
+}
+
+10%{
+
+opacity:1;
+
+}
+
+25%{
+
+transform:
+translate(60px,-30px);
+
+}
+
+50%{
+
+transform:
+translate(-40px,40px);
+
+}
+
+75%{
+
+transform:
+translate(80px,-20px);
+
+}
+
+100%{
+
+transform:
+translate(0,0);
+
+opacity:0;
+
+}
+
+}
+
+/*==============================
+ENVELOPE CONTAINER
+==============================*/
+
+.envelope-container{
+
+position:absolute;
+
+left:50%;
+top:-400px;
+
+transform:translateX(-50%);
+
+animation:
+
+dropEnvelope 2.4s cubic-bezier(.22,1,.36,1) forwards;
+
+animation-delay:6s;
+
+opacity:0;
+
+}
+
+/*==============================
+DROP
+==============================*/
+
+@keyframes dropEnvelope{
+
+0%{
+
+top:-400px;
+opacity:0;
+
+}
+
+20%{
+
+opacity:1;
+
+}
+
+70%{
+
+top:42%;
+
+}
+
+82%{
+
+top:48%;
+
+}
+
+92%{
+
+top:44%;
+
+}
+
+100%{
+
+top:45%;
+opacity:1;
+
+}
+
+}
+
+/*==============================
+ENVELOPE
+==============================*/
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    width: 100%;
+    background-color: aqua;
+    overflow: hidden;
+}
+
+.envelope {
+    position: relative;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    height: 280px;
+    width: 180px;
+    cursor: pointer;
+}
+
+.envelope-body {
+    position: absolute;
+    height: 150px;
+    width: 200px;
+    transition: 0.5s;
+}
+
+.envelope-body .body {
+    position: absolute;
+    bottom: 0;
+    height: 0;
+    width: 0;
+    border-style: solid;
+    border-width: 0 0 100px 200px;
+    border-color: transparent transparent pink transparent;
+    z-index: 2;
+}
+
+.envelope-body .top-fold {
+    position: absolute;
+    top: 50px;
+    height: 0;
+    width: 0;
+    border-style: solid;
+    border-width: 50px 100px 0 100px;
+    border-color: palevioletred transparent transparent transparent;
+    transform-origin: 50% 0%;
+    transition: transform 0.5s 0.5s, z-index 0.25s 0.5s;
+    z-index: 2;
+}
+
+.envelope-body .back-fold {
+    position: absolute;
+    bottom: 0;
+    height: 100px;
+    width: 200px;
+    background-color: purple;
+    z-index: 0;
+}
+
+.envelope-body .left-fold {
+    position: absolute;
+    bottom: 0;
+    height: 0;
+    width: 0;
+    border-style: solid;
+    border-width: 50px 0 50px 100px;
+    border-color: transparent transparent transparent plum;
+    z-index: 2;
+}
+
+.envelope-body .letter {
+    position: absolute;
+    left: 20px;
+    bottom: 0;
+    height: 60px;
+    width: 160px;
+    background-color: white;
+    transition: 0.5s 0.25s;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.envelope-body .letter .letter-body {
+    height: 10px;
+    width: 100%;
+    background: repeating-linear-gradient(45deg, #0a1f5a,
+            #0a1f5a 8px, transparent 8px, transparent 18px);
+}
+
+.envelope-body .letter .letter-title {
+    height: 10px;
+    width: 40%;
+    background-color: #0a1f5a;
+    margin-top: 10px;
+    margin-left: 5px;
+    opacity: 0.85;
+}
+
+.envelope-body .letter .letter-context {
+    height: 10px;
+    width: 20%;
+    background-color: #0a1f5a;
+    margin-top: 10px;
+    margin-left: 5px;
+    opacity: 0.85;
+}
+
+.envelope-body .letter .letter-stamp {
+    height: 30px;
+    width: 30px;
+    background-color: #0a1f5a;
+    margin-top: 30px;
+    margin-left: 120px;
+    border-radius: 50%;
+    opacity: 0.5;
+}
+
+.shadow {
+    position: absolute;
+    top: 200px;
+    left: 50%;
+    height: 30px;
+    width: 400px;
+    transform: translateX(-50%);
+    background: radial-gradient(black, transparent, transparent, transparent);
+    transition: 0.5s;
+    border-radius: 50%;
+}
+
+.envelope:hover .envelope-body {
+    transform: translateY(50px);
+}
+
+.envelope:hover .envelope-body .top-fold {
+    transform: rotateX(180deg);
+    z-index: 0;
+    transition: transform 0.5s, z-index 0.25s;
+}
+
+.envelope:hover .envelope-body .letter {
+    height: 180px;
+}
+
+.envelope:hover .shadow {
+    width: 250px;
+}
